@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which work is AI actually suited to?</title>
+<style>
+:root{--bg:#101826;--bg2:#F3EFE6;--ink:#F3EFE6;--ink2:#101826;--card:#1D2A40;--card2:#E4DDCC;--amber:#E8A33D;--teal:#5CC4B9;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:3vmin;padding:8vmin 9vw;background:var(--bg);color:var(--ink)}
+.slide.light{background:var(--bg2);color:var(--ink2)}
+.slide.on{display:flex}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(2.5rem,8vw,6.5rem)}h2{font-size:clamp(1.8rem,4.6vw,4rem)}h3{font-size:clamp(1.2rem,2.4vw,2.1rem)}
+p{font-size:clamp(1rem,2.1vw,1.9rem);line-height:1.4;margin:0;max-width:62ch}
+.amber{color:var(--amber)}.small{font-size:clamp(.85rem,1.5vw,1.3rem);opacity:.75}
+.row{display:flex;gap:2.5vmin;flex-wrap:wrap}
+.card{flex:1 1 14rem;background:var(--card);padding:3vmin;border-radius:12px;display:flex;flex-direction:column;gap:1.5vmin}
+.light .card{background:var(--card2)}
+.card p{font-size:clamp(.95rem,1.7vw,1.5rem)}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;color:var(--amber)}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--amber);transition:width .2s}
+#n{position:fixed;right:2vmin;bottom:1.5vmin;color:#fff8;font-size:.9rem}
+@media print{html,body{overflow:visible;height:auto}.slide{display:flex!important;position:relative;min-height:100vh;break-after:page}#bar,#n{display:none}}
+</style>
+</head>
+<body>
+<section class="slide on">
+<p class="amber">Technical report · Prunty, Tešić, Quinn, Hernández-Orallo, Cheke · 2026</p>
+<h1>Which work is AI actually suited to?</h1>
+<p>Profiling cognitive capabilities of AI systems and of workplace tasks in one shared space</p>
+</section>
+<section class="slide light">
+<h2>Benchmark scores don't tell you where AI will fail</h2>
+<div class="row">
+<div class="card"><h3>Brittle in practice</h3><p>Deployed systems often shift or collapse under real, varied demands. Reliability is a top adoption barrier.</p></div>
+<div class="card"><h3>Predictability matters</h3><p>A weaker system with systematic, explainable failures is more deployable than a stronger one with surprising ones.</p></div>
+<div class="card"><h3>Jagged profiles</h3><p>AI is superhuman in some capabilities and fragile in others, so intuition about its limits is unreliable.</p></div>
+</div>
+<p>Idea: measure underlying capabilities, then match them to what a task demands.</p>
+</section>
+<section class="slide">
+<h2>One pipeline, three stages</h2>
+<div class="row">
+<div class="card"><h3><span class="amber">1</span> Profile the agent</h3><p>Infer capability levels from performance on a benchmark battery annotated for cognitive demand.</p></div>
+<div class="card"><h3><span class="amber">2</span> Weight the task</h3><p>Ask domain experts how important each of the same capabilities is for their work.</p></div>
+<div class="card"><h3><span class="amber">3</span> Map the two</h3><p>Combine them into a comparative suitability score per agent and activity.</p></div>
+</div>
+<p>Both sides share one capability space, so either can be updated independently as models and jobs change.</p>
+</section>
+<section class="slide light">
+<h2>How capability profiles are built</h2>
+<div class="row">
+<div class="card"><h3>Annotate</h3><p>Rubrics rate each of 19,535 benchmark items from level 0 to 5 on 16 reliable capabilities, merged into 8 dimensions.</p></div>
+<div class="card"><h3>Infer</h3><p>A Bayesian item-response model treats capability as a posterior: capability minus demand, with weakest-link pooling.</p></div>
+<div class="card"><h3>Validate</h3><p>On synthetic agents, profile shape recovers at r = 0.92 and overall level at r = 0.98 with a shared intercept.</p></div>
+</div>
+<p class="small">Recovery is internal: it shows the method works under its own assumptions, not that real tasks follow them.</p>
+</section>
+<section class="slide">
+<h2>Six AI systems, one shared shape</h2>
+<div class="row">
+<div class="card"><h3 style="color:var(--teal)">Strongest</h3><p>Semantic memory, language and social cognition: the knowledge and communication chatbots excel at.</p></div>
+<div class="card"><h3 class="amber">Weakest</h3><p>Action planning, instrumental reasoning and object permanence: acting on and reasoning about the world.</p></div>
+</div>
+<p>Systems differ more across dimensions than across model families. Gemini 3 models pull ahead mainly in information integration &amp; control and in planning, not in knowledge.</p>
+</section>
+<section class="slide light">
+<h2>What 410 employees say work requires</h2>
+<div class="row">
+<div class="card"><div class="big">410</div><p>employees surveyed</p></div>
+<div class="card"><div class="big">6</div><p>occupational domains</p></div>
+<div class="card"><div class="big">18</div><p>work activities</p></div>
+</div>
+<p>Activities share a cognitive core: planning, semantic, working and procedural memory, and language. Secondary demands differ, such as social cognition for rapport work.</p>
+<p>Result: system rankings barely change by activity. Gemini 3.1 Pro leads on all 18; Researching, Admin and Analysing data top deployment priority.</p>
+</section>
+<section class="slide">
+<h2>Use as a scoping tool, then pilot</h2>
+<div class="row">
+<div class="card"><h3>Importance, not demand</h3><p>Scores are comparative, not the probability of success, and rest on employee self-report.</p></div>
+<div class="card"><h3>Text-heavy battery</h3><p>Planning, perception and tool use are under-sampled, and base models are profiled without scaffolding.</p></div>
+<div class="card"><h3>Next: humans too</h3><p>Profile workers on the same scale to allocate work between people, AI and combinations.</p></div>
+</div>
+</section>
+<div id="bar"></div><div id="n"></div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+function go(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((e,j)=>e.classList.toggle('on',j===i));
+document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';document.getElementById('n').textContent=(i+1)+' / '+s.length;
+try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1)});
+addEventListener('click',e=>go(e.clientX<innerWidth/3?i-1:i+1));
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
