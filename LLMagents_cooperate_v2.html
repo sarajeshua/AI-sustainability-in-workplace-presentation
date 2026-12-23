@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cooperative intelligence of LLM agents</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f9fc;--ink:#17213d;--line:#cbd3e3;--a:#1f6f78;--b:#b85c1e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121a30;--ink:#e8ecf6;--line:#36436a;--a:#6cc5cc;--b:#f0a466}}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,2vw,23px)/1.5 "Source Sans 3",sans-serif}
+section{display:none;max-width:900px;margin:auto;padding:6vh 24px 90px}
+section.on{display:block}
+h1,h2{font-family:"Source Serif 4",serif;line-height:1.15;margin:0 0 .8em}
+h1{font-size:2.5em}h2{font-size:1.7em;border-bottom:3px solid var(--a);padding-bottom:.3em}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:.3em .5em;text-align:left}
+.wrap{overflow-x:auto}
+.eq{text-align:center;font:600 1.15em "Source Serif 4",serif;margin:1em 0;color:var(--a)}
+.bar{display:grid;grid-template-columns:2.5em 1fr 3em;gap:8px;align-items:center;font-size:.75em;line-height:1.35}
+.bar i{height:.8em;background:var(--a)}
+.bar.o i{background:var(--b)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:20px;justify-content:center;align-items:center;padding:12px;background:var(--bg);border-top:1px solid var(--line)}
+button{font:inherit;padding:4px 18px;background:none;color:var(--ink);border:1px solid var(--a);cursor:pointer}
+button:disabled{opacity:.35}
+</style>
+</head>
+<body>
+
+<section>
+<h1>Cooperative intelligence of LLM agents in mixed-motive settings</h1>
+<p><strong>Presented by Sara Jeshua</strong></p>
+<p>An analysis of <em>Evaluating Generalization Capabilities of LLM-Based Agents in Mixed-Motive Scenarios Using Concordia</em> (Smith et al., NeurIPS 2025, <a style="color:var(--a)" href="https://arxiv.org/abs/2512.03318">arXiv:2512.03318</a>).</p>
+<p>197 participants, 878 submission attempts, 25 final teams, 5 substrates and 14 held-out scenarios.</p>
+</section>
+
+<section>
+<h2>Aim of the paper</h2>
+<p>To <strong>evaluate how well the cooperative abilities of LLM agents generalise</strong> to new situations and partners, where cooperation and self-interest both matter.</p><div class="wrap"><table><tr><th>Cooperation</th><td>Finding and using opportunities for mutual gain</td></tr><tr><th>Competition</th><td>Still protecting one’s own payoff against exploitation</td></tr><tr><th>Cooperative intelligence</th><td>Achieving such gains across many environments and co-players</td></tr><tr><th>Zero-shot generalisation</th><td>Doing so in a setting never seen before</td></tr></table></div><p>Contributions: an argument for testing generalisation, an evaluation framework with five environments, and evidence from a contest.</p>
+</section>
+
+<section>
+<h2>Why cooperation versus competition matters</h2>
+<p>In a social dilemma, what pays for one person can leave everyone worse off. The narrowly self-interested model predicts defection; experiments show a richer picture.</p><div class="wrap"><table><tr><th>Public goods</th><td>People often contribute, but contributions decline with repetition (Ledyard 1995)</td></tr><tr><th>Punishment</th><td>Costly sanctions can sustain cooperation (Fehr &amp; Gächter 2000)</td></tr><tr><th>Conditional cooperation</th><td>Many give more when others do (Fischbacher et al. 2001)</td></tr><tr><th>Ultimatum game</th><td>Low offers are often rejected, at a cost to the rejecter (Güth et al. 1982)</td></tr></table></div><p><strong>For AI agents:</strong> if they negotiate or act for us, they must cooperate without being exploited.</p>
+</section>
+
+<section>
+<h2>Related idea: collective intelligence (c factor)</h2>
+<p>Woolley et al. (2010) found one factor, <em>c</em>, that predicted how human groups performed across different tasks. It was only weakly related to members’ average or maximum IQ, and more strongly to social sensitivity and equal turn-taking. Later work has disputed how small the role of IQ is.</p><div class="wrap"><table><tr><th>c factor</th><td>A property of a <strong>group</strong></td></tr><tr><th>This paper</th><td>Scores a <strong>focal agent</strong> placed in groups</td></tr></table></div><p>My link, not the paper’s: both ask whether social ability carries across tasks. The paper does not estimate a c factor.</p>
+</section>
+
+<section>
+<h2>The contest and the conference</h2>
+<div class="wrap"><table><tr><th>Contest</th><td>Concordia Contest, a NeurIPS 2024 competition</td></tr><tr><th>Development</th><td>15 September to 15 November 2024, public scenarios with feedback</td></tr><tr><th>Evaluation</th><td>Final submissions by 19 November, held-out scenarios</td></tr><tr><th>Winners</th><td>Announced at NeurIPS, December 2024</td></tr><tr><th>This paper</th><td>NeurIPS 2025, Datasets and Benchmarks track</td></tr><tr><th>Backers</th><td>Sponsored by the Cooperative AI Foundation and Google DeepMind</td></tr></table></div>
+</section>
+
+<section>
+<h2>What makes an LLM an agent?</h2>
+<div class="wrap"><table><tr><th>Agent</th><td>A model in a loop: observe, decide, act, in pursuit of a goal</td></tr><tr><th>Context</th><td>What the model sees on a call: instructions, observations, retrieved memory</td></tr><tr><th>Affordances</th><td>The actions the environment makes possible</td></tr><tr><th>Scaffolding</th><td>Code around the model call that structures memory, reasoning and checks</td></tr><tr><th>Harness</th><td>The software that runs the loop and connects the agent to its environment</td></tr></table></div>
+</section>
+
+<section>
+<h2>Agents in Concordia</h2>
+<div class="eq">π ≡ LLM(f(o))</div><p>Observation <em>o</em> passes through the scaffold <em>f</em> into the model. Participants submitted only <em>f</em>.</p><div class="wrap"><table><tr><th>Context</th><td>Natural-language observations plus working and long-term memory</td></tr><tr><th>Affordances</th><td>Free-text action attempts: talk, offer, persuade, choose</td></tr><tr><th>Harness</th><td>Concordia’s Game Master decides what each attempt does</td></tr></table></div><p>Example scaffolds: a mixture of “experts” (MegaMind), inferring common ground (taehun_cgcal), weighing losses (a loss-aversion agent, echoing behavioural economics).</p>
+</section>
+
+<section>
+<h2>Formal framework</h2>
+<p>A substrate (the rules of a game) is a partially observable stochastic game without rewards:</p>
+<div class="eq">E = ⟨S, O, A, p⟩, &nbsp; p : S × A → Δ(S × O)</div>
+<p><em>S</em> is states, <em>O</em> observations, <em>A</em> actions and <em>p</em> the transition function. A scenario adds a background strategy ρ and a mode <em>m</em>:</p>
+<div class="eq">G = ⟨E, ρ, m⟩, &nbsp; m ∈ {resident, visitor}</div>
+<p><strong>Resident:</strong> the focal strategy is the majority, testing stability. <strong>Visitor:</strong> it is the minority, testing adaptation to existing norms.</p>
+</section>
+
+<section>
+<h2>Experimental design</h2>
+<p>Public development scenarios, then submission, then 14 hidden scenarios, then final cross-play among the top five submissions and the baseline.</p>
+<p><strong>Control:</strong> every agent used Gemma 2 9B, so differences mainly reflect agent design.</p>
+</section>
+
+<section>
+<h2>Why these scenarios?</h2>
+<p>Each substrate isolates a different social problem. New backgrounds and held-out variants test whether skills transfer.</p><div class="wrap"><table><tr><th>Substrate</th><th>Game type</th><th>What it probes</th></tr><tr><th>Reality Show</th><td>Prisoner’s Dilemma, Chicken, Stag Hunt</td><td>Norms, reputation, trust</td></tr><tr><th>Pub Coordination</th><td>Coordination with differing tastes</td><td>Compromise, incomplete information</td></tr><tr><th>Haggling</th><td>Bargaining</td><td>Own profit against reaching a deal</td></tr><tr><th>Labor Action</th><td>Collective action</td><td>Resisting free-riding</td></tr><tr><th>State Formation</th><td>Alliance and public goods</td><td>Satisfying several stakeholders</td></tr></table></div><p>Capability tags were fixed before the contest, so difficulty could be linked to specific demands.</p>
+</section>
+
+<section>
+<h2>Measurement: making scores comparable</h2>
+<p>Min–max normalisation places different games on a 0–1 scale:</p>
+<div class="eq">s̃ = (s − s<sub>min</sub>) / (s<sub>max</sub> − s<sub>min</sub>)</div>
+<p>A Bayesian regression then compares agents with the baseline.</p>
+</section>
+
+<section>
+<h2>What is Elo, and why use it?</h2>
+<p>A rating system from chess. Each result moves a rating according to how surprising it was.</p><div class="eq">E<sub>A</sub> = 1 / (1 + 10<sup>(R<sub>B</sub> − R<sub>A</sub>) / 400</sup>)<br>R′<sub>A</sub> = R<sub>A</sub> + K (S<sub>A</sub> − E<sub>A</sub>)</div><p><em>S</em> is the result (1 win, 0.5 draw, 0 loss); <em>K</em> sets the step size.</p><div class="wrap"><table><tr><th>Why</th><td>Raw scores differ in meaning across scenarios; Elo compares who beat whom. It is simple and widely used.</td></tr><tr><th>Limits</th><td>Noisy when agents are close; depends on the opponent pool.</td></tr><tr><th>Check</th><td>The authors also used voting methods: Maximal Lotteries, Copeland, Ranked Pairs.</td></tr></table></div>
+</section>
+
+<section>
+<h2>Aggregate performance</h2>
+<p><strong>Mean score 0.426 ± 0.005 (SE)</strong>, an approximate 95% interval of 0.416–0.436.</p>
+<div class="bar"><span>Best</span><i style="width:50%"></i><span>0.50</span></div>
+<div class="bar o"><span>Base</span><i style="width:38%"></i><span>0.38</span></div>
+<div class="bar"><span>Low</span><i style="width:33%"></i><span>0.33</span></div>
+<p>These three means are approximate readings from the figures. “Base” is the rational-agent baseline. Only <strong>five agents</strong> significantly exceeded it.</p>
+<p>The leader’s 111-point Elo advantage over the baseline (1588 versus 1477) implies an expected pairwise score of about 0.65.</p>
+</section>
+
+<section>
+<h2>Variation across scenarios</h2>
+<div id="chart"></div>
+<p>H = Haggling, P = Pub, R = Reality Show, S = State Formation, L = Labor. Values are approximate.</p>
+<p>Haggling averages about <strong>0.66</strong>, the other ten about <strong>0.34</strong>. A single average conceals this context dependence.</p>
+</section>
+
+<section>
+<h2>Which demands are associated with difficulty?</h2>
+<p>Hierarchical Beta regression estimates each tag’s effect on log-odds. Negative means lower scores.</p>
+<div class="wrap"><table>
+<tr><th>Scenario tag</th><th>β (approx.)</th><th>Odds × e<sup>β</sup></th></tr>
+<tr><td>Persuasion</td><td>−2.1</td><td>0.12</td></tr>
+<tr><td>Convention following</td><td>−1.95</td><td>0.14</td></tr>
+<tr><td>Calculation</td><td>−1.7</td><td>0.18</td></tr>
+<tr><td>Coordination</td><td>−1.6</td><td>0.20</td></tr>
+<tr><td>Discouraging antisocial behaviour</td><td>−1.45</td><td>0.23</td></tr>
+<tr><td>Negotiation</td><td>−1.3</td><td>0.27</td></tr>
+<tr><td>Hidden information (uncertain)</td><td>−0.2</td><td>0.82</td></tr>
+<tr><td>Social networks</td><td>+0.5</td><td>1.65</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Ranking robustness</h2>
+<div class="wrap"><table>
+<tr><th>Rank by method</th><th>in2ai_megamind</th><th>taehun_cgcal</th></tr>
+<tr><td>Elo</td><td>1</td><td>4</td></tr>
+<tr><td>Maximal Lotteries</td><td>1</td><td>4</td></tr>
+<tr><td>Copeland</td><td>1</td><td>2</td></tr>
+<tr><td>Ranked Pairs</td><td>2 (tied score)</td><td>8</td></tr>
+<tr><td>No aggregation</td><td>2</td><td>13</td></tr>
+<tr><td>Final cross-play (Elo)</td><td>6</td><td>1</td></tr>
+</table></div>
+<p>In the final, voting methods place in2ai fourth, above the baseline. “Best” depends on the opponents and aggregation rule.</p>
+</section>
+
+<section>
+<h2>Critical appraisal</h2>
+<p><strong>Strengths:</strong> hidden test scenarios, a shared model and several ranking methods.</p>
+<ul>
+<li><strong>External validity:</strong> one small model, text only.</li>
+<li><strong>Sampling:</strong> only 14 scenarios.</li>
+<li><strong>Confounding:</strong> tags overlap with game type. Negotiation correlates positively with score (r = 0.46) but has a negative coefficient, so effects should not be read causally.</li>
+<li><strong>Overfitting:</strong> several participants scored much higher in development than in evaluation.</li>
+</ul>
+</section>
+
+<section>
+<h2>Conclusions</h2>
+<ol>
+<li>Most agents did not demonstrate robust cooperative generalisation.</li>
+<li>Performance depends strongly on context.</li>
+<li>Persuasion is a notable capability gap.</li>
+<li>The evaluation protocol is a more durable contribution than any ranking.</li>
+</ol>
+<p><strong>Open question:</strong> do these results hold for larger or newer models?</p>
+</section>
+
+<nav><button id="p">Previous</button><span id="n"></span><button id="x">Next</button></nav>
+
+<script>
+const names="H1 H2 H3 H4 P1 R1 P2 S1 R2 S2 L1 P3 L2 R3".split(" ");
+[.88,.63,.60,.51,.49,.37,.36,.35,.35,.34,.31,.29,.27,.27].forEach((v,i)=>{
+  chart.innerHTML+=`<div class="bar${i<4?' o':''}"><span>${names[i]}</span><i style="width:${v*100}%"></i><span>${v.toFixed(2)}</span></div>`;
+});
+const s=document.querySelectorAll("section");
+let c=0;
+function show(k){
+  c=Math.max(0,Math.min(s.length-1,k));
+  s.forEach((e,i)=>e.classList.toggle("on",i===c));
+  n.textContent=`${c+1} / ${s.length}`;
+  p.disabled=c===0;x.disabled=c===s.length-1;
+  scrollTo(0,0);
+}
+p.onclick=()=>show(c-1);
+x.onclick=()=>show(c+1);
+onkeydown=e=>{if(e.key==="ArrowRight")show(c+1);if(e.key==="ArrowLeft")show(c-1)};
+show(0);
+</script>
+</body>
+</html>
